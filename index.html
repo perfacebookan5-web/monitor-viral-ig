@@ -3,57 +3,80 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Monitor Viral IG — Live Performance</title>
+  <title>Monitor Viral IG — Live Reels Performance</title>
   <style>
     :root {
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --border: #e2e8f0;
+      --ig-grad: linear-gradient(135deg, #833ab4 0%, #e1306c 45%, #f77737 80%, #fcaf45 100%);
+      --ig-bar: linear-gradient(90deg, #833ab4 0%, #e1306c 38%, #f77737 74%, #fcaf45 100%);
+      --card: rgba(255, 255, 255, 0.94);
+      --border: rgba(226, 232, 240, 0.92);
       --text: #0f172a;
       --muted: #64748b;
-      --brand: #059669;
-      --brand-soft: #dcfce7;
-      --brand-dark: #065f46;
-      --blue: #2563eb;
-      --blue-soft: #eff6ff;
-      --amber: #b45309;
-      --amber-soft: #fef3c7;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
+      min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: var(--bg);
       color: var(--text);
       line-height: 1.45;
+      /* Shades background khas Instagram lebih pekat (~20%+) tetap ringan murni CSS */
+      background-color: #f6effa;
+      background-image:
+        radial-gradient(circle at 7% 9%, rgba(131, 58, 180, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 93% 13%, rgba(225, 48, 108, 0.26) 0%, transparent 46%),
+        radial-gradient(circle at 87% 89%, rgba(247, 119, 55, 0.26) 0%, transparent 50%),
+        radial-gradient(circle at 12% 86%, rgba(252, 175, 69, 0.24) 0%, transparent 48%),
+        linear-gradient(135deg, rgba(131, 58, 180, 0.08) 0%, rgba(225, 48, 108, 0.08) 42%, rgba(247, 119, 55, 0.08) 76%, rgba(252, 175, 69, 0.08) 100%);
+      background-attachment: fixed;
+    }
+    .ig-top-strip {
+      height: 4px;
+      width: 100%;
+      background: var(--ig-bar);
     }
     .container {
       max-width: 1320px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 22px 18px 48px;
     }
+
+    /* Header */
     .topbar {
-      background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
-      color: #ffffff;
-      border-radius: 16px;
-      padding: 20px 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      box-shadow: 0 8px 24px rgba(6, 78, 59, 0.18);
+      padding: 4px 2px 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .ig-logo-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--ig-grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(225, 48, 108, 0.28);
     }
     .brand h1 {
       margin: 0;
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 800;
-      letter-spacing: -0.2px;
+      letter-spacing: -0.3px;
+      color: #0f172a;
     }
     .brand p {
-      margin: 4px 0 0;
-      font-size: 13.5px;
-      color: #a7f3d0;
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
       font-weight: 500;
     }
     .topbar-right {
@@ -63,12 +86,12 @@
       gap: 10px;
     }
     .pill-live {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #ecfdf5;
+      background: #ecfdf5;
+      border: 1px solid #bbf7d0;
+      color: #15803d;
       font-size: 12.5px;
-      font-weight: 600;
-      padding: 6px 12px;
+      font-weight: 700;
+      padding: 7px 13px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
@@ -78,50 +101,82 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 8px #4ade80;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+      animation: livePulse 2s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
+      50% { transform: scale(1.18); box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
     }
     .btn-refresh {
-      background: #ffffff;
-      color: #064e3b;
-      border: none;
+      background: var(--card);
+      color: #0f172a;
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 14px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      transition: transform 0.12s ease, border-color 0.15s ease;
     }
-    .btn-refresh:hover { background: #ecfdf5; }
-    .btn-refresh:disabled { opacity: 0.6; cursor: wait; }
+    .btn-refresh:hover {
+      border-color: #e1306c;
+      transform: translateY(-1px);
+    }
+    .btn-refresh:disabled { opacity: 0.6; cursor: wait; transform: none; }
 
+    /* KPI Cards */
     .cards {
-      margin-top: 16px;
+      margin-top: 8px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 14px;
     }
     .card {
+      position: relative;
+      overflow: hidden;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px 18px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      padding: 18px 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .card.card-featured::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--ig-bar);
     }
     .card-label {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
     }
     .card-val {
       margin-top: 6px;
       font-size: 22px;
       font-weight: 800;
-      color: var(--text);
+      color: #0f172a;
+      letter-spacing: -0.3px;
+    }
+    .card-val.ig-gradient-text {
+      background: var(--ig-bar);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
     .card-sub {
-      margin-top: 3px;
+      margin-top: 4px;
       font-size: 12.5px;
       color: var(--muted);
       white-space: nowrap;
@@ -129,17 +184,19 @@
       text-overflow: ellipsis;
     }
 
+    /* Controls */
     .controls {
       margin-top: 16px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 12px 16px;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
       justify-content: space-between;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
     }
     .controls-group {
       display: flex;
@@ -148,18 +205,36 @@
       align-items: center;
       flex: 1;
     }
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+      max-width: 360px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      pointer-events: none;
+    }
     input[type="search"], select {
-      border: 1px solid var(--border);
+      border: 1px solid #e2e8f0;
       border-radius: 10px;
       padding: 9px 12px;
       font-size: 13.5px;
       background: #f8fafc;
       color: var(--text);
       outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
-    input[type="search"] { min-width: 240px; flex: 1; max-width: 380px; }
+    input[type="search"] {
+      width: 100%;
+      padding-left: 34px;
+    }
     input[type="search"]:focus, select:focus {
-      border-color: var(--brand);
+      border-color: #e1306c;
       background: #ffffff;
     }
     .count-info {
@@ -168,13 +243,14 @@
       color: var(--muted);
     }
 
+    /* Table */
     .table-wrap {
-      margin-top: 14px;
+      margin-top: 16px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
     }
     .table-scroll {
       overflow-x: auto;
@@ -185,43 +261,123 @@
       font-size: 13.5px;
     }
     thead th {
-      background: #064e3b;
-      color: #ffffff;
+      background: #1f2430;
+      color: #f8fafc;
       text-align: left;
-      padding: 12px 14px;
-      font-size: 12px;
+      padding: 13px 14px;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
       white-space: nowrap;
       position: sticky;
       top: 0;
     }
     tbody td {
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
+      padding: 14px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
     }
-    tbody tr:hover { background: #f8fafc; }
+    tbody tr {
+      transition: background 0.14s ease, transform 0.14s ease;
+    }
+    tbody tr.row-enter {
+      animation: rowFadeSlide 0.28s ease-out both;
+    }
+    @keyframes rowFadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    tbody tr:hover { background: rgba(225, 48, 108, 0.04); }
     tbody tr:last-child td { border-bottom: none; }
 
+    .viral-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      white-space: nowrap;
+      overflow: visible;
+    }
+    .fire-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      overflow: visible;
+    }
+    .fire-badge svg {
+      width: 34px;
+      height: 34px;
+      overflow: visible;
+      display: block;
+    }
+    .flame-outer {
+      transform-origin: 18px 32px;
+      animation: roarOuter var(--dur-outer, 0.85s) ease-in-out infinite;
+    }
+    .flame-mid {
+      transform-origin: 18px 31px;
+      animation: roarMid var(--dur-mid, 0.72s) ease-in-out infinite;
+    }
+    .flame-core {
+      transform-origin: 18px 30px;
+      animation: roarCore var(--dur-core, 0.6s) ease-in-out infinite;
+    }
+    .flame-spark-1 {
+      transform-origin: center;
+      animation: sparkRise1 var(--dur-spark, 1.15s) ease-out infinite;
+    }
+    .flame-spark-2 {
+      transform-origin: center;
+      animation: sparkRise2 var(--dur-spark2, 1.35s) ease-out infinite;
+    }
+    @keyframes roarOuter {
+      0%   { transform: scale(1, 1) skewX(0deg) rotate(0deg); }
+      25%  { transform: scale(calc(1 + var(--amp, 0.1) * 0.6), calc(1 + var(--amp, 0.14))) skewX(calc(var(--sway, 5deg) * -0.7)) rotate(calc(var(--sway, 5deg) * -0.5)); }
+      55%  { transform: scale(calc(1 - var(--amp, 0.06) * 0.4), calc(1 - var(--amp, 0.08) * 0.5)) skewX(var(--sway, 5deg)) rotate(calc(var(--sway, 5deg) * 0.6)); }
+      80%  { transform: scale(calc(1 + var(--amp, 0.08) * 0.5), calc(1 + var(--amp, 0.11))) skewX(calc(var(--sway, 5deg) * -0.4)) rotate(calc(var(--sway, 5deg) * -0.3)); }
+      100% { transform: scale(1, 1) skewX(0deg) rotate(0deg); }
+    }
+    @keyframes roarMid {
+      0%, 100% { transform: scale(1, 1) skewX(0deg); }
+      35%      { transform: scale(calc(1 - var(--amp, 0.08) * 0.5), calc(1 + var(--amp, 0.16))) skewX(calc(var(--sway, 5deg) * 1.1)); }
+      70%      { transform: scale(calc(1 + var(--amp, 0.08) * 0.6), calc(1 + var(--amp, 0.08))) skewX(calc(var(--sway, 5deg) * -1.1)); }
+    }
+    @keyframes roarCore {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      50%      { transform: translateY(calc(var(--amp, 0.12) * -14px)) scale(1.12, 1.2); }
+    }
+    @keyframes sparkRise1 {
+      0%   { transform: translate(0, 0) scale(1); }
+      60%  { transform: translate(-3px, -7px) scale(0.85); }
+      100% { transform: translate(-5px, -11px) scale(0); }
+    }
+    @keyframes sparkRise2 {
+      0%   { transform: translate(0, 0) scale(0.9); }
+      60%  { transform: translate(3px, -8px) scale(0.75); }
+      100% { transform: translate(5px, -12px) scale(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dot, .flame-outer, .flame-mid, .flame-core, .flame-spark-1, .flame-spark-2, tbody tr.row-enter {
+        animation: none !important;
+      }
+    }
+
     .rank-num {
-      font-weight: 800;
-      color: var(--muted);
-      width: 42px;
+      font-weight: 700;
+      color: #64748b;
+      width: 44px;
       text-align: center;
     }
-    .user-pill {
-      display: inline-block;
+    .user-name {
       font-weight: 700;
-      color: var(--brand-dark);
-      background: var(--brand-soft);
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 12.5px;
+      color: #0f172a;
+      font-size: 13.5px;
       white-space: nowrap;
     }
     .fol-sub {
-      margin-top: 4px;
+      margin-top: 2px;
       font-size: 11.5px;
       color: var(--muted);
       white-space: nowrap;
@@ -229,24 +385,28 @@
     .viral-badge {
       display: inline-block;
       font-weight: 800;
-      font-size: 13px;
-      color: #92400e;
-      background: var(--amber-soft);
-      padding: 4px 10px;
-      border-radius: 8px;
+      font-size: 12.5px;
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 999px;
       white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(225, 48, 108, 0.22);
     }
+    .tier-1 { background: linear-gradient(135deg, #a21caf 0%, #e1306c 100%); }
+    .tier-2 { background: linear-gradient(135deg, #e1306c 0%, #f77737 100%); }
+    .tier-3 { background: linear-gradient(135deg, #f97316 0%, #f59e0b 100%); }
+
     .caption-cell {
       min-width: 240px;
-      max-width: 400px;
+      max-width: 380px;
       color: #1e293b;
       font-size: 13px;
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .nowrap { white-space: nowrap; }
+    .nowrap { white-space: nowrap; color: #334155; }
     .num-cell {
       font-weight: 700;
       white-space: nowrap;
@@ -255,30 +415,36 @@
     .link-btn {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      background: var(--blue-soft);
-      color: var(--blue);
+      gap: 5px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
       text-decoration: none;
       font-weight: 700;
       font-size: 12.5px;
-      padding: 6px 10px;
-      border-radius: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
       white-space: nowrap;
+      transition: all 0.15s ease;
     }
-    .link-btn:hover { background: #dbeafe; }
+    .link-btn:hover {
+      border-color: #e1306c;
+      color: #e1306c;
+      background: #fff1f5;
+    }
 
     .state-box {
       text-align: center;
-      padding: 42px 20px;
+      padding: 46px 20px;
       color: var(--muted);
       font-size: 14px;
     }
     .footer-note {
-      padding: 12px 16px;
-      font-size: 12.5px;
+      padding: 12px 18px;
+      font-size: 12px;
       color: var(--muted);
-      background: #f8fafc;
-      border-top: 1px solid var(--border);
+      background: rgba(248, 250, 252, 0.85);
+      border-top: 1px solid #f1f5f9;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -287,15 +453,34 @@
   </style>
 </head>
 <body>
+  <div class="ig-top-strip"></div>
+
   <div class="container">
     <div class="topbar">
       <div class="brand">
-        <h1>Monitor Viral IG — Live Performance</h1>
-        <p id="bannerText">Memuat waktu pengumpulan data terakhir...</p>
+        <div class="ig-logo-box" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+            <line x1="3" y1="9" x2="21" y2="9"></line>
+            <line x1="9" y1="3" x2="11" y2="9"></line>
+            <line x1="15" y1="3" x2="17" y2="9"></line>
+            <polygon points="10 12.5 15.5 15.5 10 18.5 10 12.5" fill="#ffffff" stroke="none"></polygon>
+          </svg>
+        </div>
+        <div>
+          <h1>Monitor Viral IG</h1>
+          <p id="bannerText">Laporan Performa Video Reels Viral • Memuat pembaruan terakhir...</p>
+        </div>
       </div>
       <div class="topbar-right">
         <span class="pill-live"><span class="dot"></span> Live Google Sheets</span>
-        <button id="refreshBtn" class="btn-refresh" type="button">Refresh Data</button>
+        <button id="refreshBtn" class="btn-refresh" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          Refresh Data
+        </button>
       </div>
     </div>
 
@@ -305,9 +490,9 @@
         <div class="card-val" id="cardTotal">-</div>
         <div class="card-sub" id="cardAccounts">-</div>
       </div>
-      <div class="card">
+      <div class="card card-featured">
         <div class="card-label">Top Viral Tertinggi</div>
-        <div class="card-val" id="cardTopViral">-</div>
+        <div class="card-val ig-gradient-text" id="cardTopViral">-</div>
         <div class="card-sub" id="cardTopUser">-</div>
       </div>
       <div class="card">
@@ -318,13 +503,19 @@
       <div class="card">
         <div class="card-label">Sinkronisasi Web</div>
         <div class="card-val" id="cardSyncTime">-</div>
-        <div class="card-sub">Auto-refresh tiap 60 detik</div>
+        <div class="card-sub">Auto-refresh 60 detik</div>
       </div>
     </div>
 
     <div class="controls">
       <div class="controls-group">
-        <input id="searchInput" type="search" placeholder="Cari username atau kata di caption..." />
+        <div class="search-wrap">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Cari username atau kata di caption..." />
+        </div>
         <select id="accountFilter">
           <option value="ALL">Semua Akun</option>
         </select>
@@ -344,7 +535,7 @@
         <table>
           <thead>
             <tr>
-              <th>#</th>
+              <th style="text-align:center;">#</th>
               <th>USERNAME</th>
               <th>VIRAL</th>
               <th>VIDEO</th>
@@ -361,8 +552,8 @@
         </table>
       </div>
       <div class="footer-note">
-        <span id="footerLeft">Sumber: VIRAL_VIDEO_PERFORMANCE</span>
-        <span id="footerRight">Read-only public view</span>
+        <span id="footerLeft">Sumber: Tab VIRAL_VIDEO_PERFORMANCE (Google Sheets)</span>
+        <span id="footerRight">Public Read-Only View • GitHub Pages</span>
       </div>
     </div>
   </div>
@@ -421,7 +612,7 @@
 
     function updateCards(rows) {
       if (!rows || rows.length === 0) {
-        document.getElementById('cardTotal').textContent = '0 Video';
+        document.getElementById('cardTotal').textContent = '0 Reels';
         document.getElementById('cardAccounts').textContent = 'Belum ada data';
         document.getElementById('cardTopViral').textContent = '-';
         document.getElementById('cardTopUser').textContent = '-';
@@ -434,7 +625,7 @@
       const topViral = [...rows].sort((a, b) => parseMetric(b.VIRAL) - parseMetric(a.VIRAL))[0];
       const newest = [...rows].sort((a, b) => parseAgeMinutes(a.USIA_VIDEO) - parseAgeMinutes(b.USIA_VIDEO))[0];
 
-      document.getElementById('cardTotal').textContent = rows.length + ' Video';
+      document.getElementById('cardTotal').textContent = rows.length + ' Reels';
       document.getElementById('cardAccounts').textContent = 'Dari ' + accCount + ' akun target';
       document.getElementById('cardTopViral').textContent = (topViral.VIRAL || '-') + '/jam';
       document.getElementById('cardTopUser').textContent = '@' + topViral.USERNAME + ' • ' + (topViral.LIKES || '0') + ' likes';
@@ -442,10 +633,70 @@
       document.getElementById('cardNewestUser').textContent = '@' + newest.USERNAME + ' • VIRAL ' + (newest.VIRAL || '-');
     }
 
+    function getTierClass(idx) {
+      if (idx < 2) return 'tier-1';
+      if (idx < 5) return 'tier-2';
+      return 'tier-3';
+    }
+
+    function buildTop10Map(rows) {
+      const sorted = [...rows].sort((a, b) => parseMetric(b.VIRAL) - parseMetric(a.VIRAL));
+      const map = new Map();
+      for (let i = 0; i < sorted.length && i < 10; i++) {
+        const key = sorted[i].URL_VIDEO || (sorted[i].USERNAME + '#' + i);
+        if (!map.has(key)) map.set(key, i + 1);
+      }
+      return map;
+    }
+
+    const FIRE_PALETTES = [
+      { outer: '#E11D48', mid: '#FF6B00', core: '#FFE600', spark: '#FF8A00' }, // #1 Paling menyala
+      { outer: '#EA224E', mid: '#FF7714', core: '#FFEA38', spark: '#FF9830' }, // #2
+      { outer: '#EE3A24', mid: '#FA821E', core: '#FDE047', spark: '#FB923C' }, // #3
+      { outer: '#EA481C', mid: '#F58C24', core: '#FCD34D', spark: '#F59E0B' }, // #4
+      { outer: '#E2531B', mid: '#EB932A', core: '#FBBF24', spark: '#F59E0B' }, // #5
+      { outer: '#D45B22', mid: '#DF9536', core: '#F5C451', spark: '' },        // #6
+      { outer: '#C4612B', mid: '#CE9145', core: '#E8B85E', spark: '' },        // #7
+      { outer: '#B06237', mid: '#BA8855', core: '#D4A96C', spark: '' },        // #8
+      { outer: '#9A5D41', mid: '#A37C5F', core: '#BA9878', spark: '' },        // #9
+      { outer: '#825547', mid: '#8A6D62', core: '#9E8479', spark: '' }         // #10 Bara paling redup (tetap solid vector)
+    ];
+
+    function renderFireIcon(topRank) {
+      if (!topRank || topRank < 1 || topRank > 10) return '';
+      const pal = FIRE_PALETTES[topRank - 1];
+      const ratio = (10 - topRank) / 9; // 1.0 di #1 -> 0.0 di #10
+
+      // Intensitas gejolak api: #1 bergejolak cepat & besar, #10 makin tenang & kecil
+      const amp = (0.03 + ratio * 0.14).toFixed(3);
+      const sway = (1.2 + ratio * 5.8).toFixed(2) + 'deg';
+      const durOuter = (0.72 + (1 - ratio) * 1.15).toFixed(2) + 's';
+      const durMid = (0.58 + (1 - ratio) * 1.05).toFixed(2) + 's';
+      const durCore = (0.50 + (1 - ratio) * 0.95).toFixed(2) + 's';
+      const durSpark = (0.95 + (1 - ratio) * 0.6).toFixed(2) + 's';
+      const durSpark2 = (1.12 + (1 - ratio) * 0.65).toFixed(2) + 's';
+      const scaleSize = (0.82 + ratio * 0.24).toFixed(2);
+
+      const sparksSvg = pal.spark
+        ? `<circle class="flame-spark-1" cx="10.5" cy="11" r="1.45" fill="${pal.spark}"/>
+           <circle class="flame-spark-2" cx="25.5" cy="10.5" r="1.25" fill="${pal.core}"/>`
+        : '';
+
+      return `<span class="fire-badge" title="Top #${topRank} Viral" style="--amp:${amp};--sway:${sway};--dur-outer:${durOuter};--dur-mid:${durMid};--dur-core:${durCore};--dur-spark:${durSpark};--dur-spark2:${durSpark2};transform:scale(${scaleSize});" aria-label="Top ${topRank} Viral">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="flame-outer" d="M18.6 3.2C18.6 3.2 21.8 8.3 20.6 12.8C22.4 11.4 23.6 9.3 24.1 7.2C27.9 10.6 30.2 15.6 29.8 20.7C29.4 26.8 24.5 31.8 18 31.8C11.4 31.8 6.4 26.7 6.4 20.2C6.4 15.8 8.6 12.1 11.3 9.2C11.1 11.4 11.9 13.1 13.1 14.1C12.8 9.6 15.1 5.7 18.6 3.2Z" fill="${pal.outer}"/>
+          <path class="flame-mid" d="M18.2 10.5C18.2 10.5 20.9 14.3 20.3 17.5C21.6 16.5 22.6 15.1 23.1 13.6C25.3 16.1 26.2 19.3 25.6 22.6C24.8 26.8 21.8 29.8 18 29.8C13.9 29.8 10.5 26.4 10.5 22.1C10.5 18.7 12.4 15.9 14.5 13.8C14.6 15.4 15.3 16.7 16.2 17.4C15.9 14.6 16.8 12.2 18.2 10.5Z" fill="${pal.mid}"/>
+          <path class="flame-core" d="M18.1 17.4C19.8 19.8 22.2 22.1 22.1 25.1C22 27.6 20.2 29.5 18 29.5C15.7 29.5 14 27.6 14 25.2C14 22.3 16.2 19.7 18.1 17.4Z" fill="${pal.core}"/>
+          ${sparksSvg}
+        </svg>
+      </span>`;
+    }
+
     function renderTable() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
       const acc = document.getElementById('accountFilter').value;
       const sortBy = document.getElementById('sortSelect').value;
+      const top10Map = buildTop10Map(allRows);
 
       let filtered = allRows.filter((r) => {
         if (acc !== 'ALL' && r.USERNAME !== acc) return false;
@@ -474,14 +725,25 @@
 
       tbody.innerHTML = filtered.map((r, idx) => {
         const href = safeIgUrl(r.URL_VIDEO);
+        const tier = getTierClass(idx);
+        const topRank = top10Map.get(r.URL_VIDEO) || 0;
+        const fireHtml = renderFireIcon(topRank);
+        const enterAttr = idx < 15
+          ? `class="row-enter" style="animation-delay:${(idx * 25)}ms"`
+          : '';
         return `
-          <tr>
+          <tr ${enterAttr}>
             <td class="rank-num">${idx + 1}</td>
             <td>
-              <span class="user-pill">@${esc(r.USERNAME)}</span>
+              <div class="user-name">@${esc(r.USERNAME)}</div>
               <div class="fol-sub">${esc(r.FOLLOWERS || '-')} followers</div>
             </td>
-            <td><span class="viral-badge">${esc(r.VIRAL || '-')}</span></td>
+            <td>
+              <div class="viral-cell">
+                <span class="viral-badge ${tier}">${esc(r.VIRAL || '-')}</span>
+                ${fireHtml}
+              </div>
+            </td>
             <td><a class="link-btn" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Buka Reel ↗</a></td>
             <td><div class="caption-cell" title="${esc(r.CAPTION)}">${esc(r.CAPTION || '-')}</div></td>
             <td class="nowrap">${esc(r.USIA_VIDEO || '-')}</td>
@@ -496,7 +758,6 @@
     async function loadData() {
       const btn = document.getElementById('refreshBtn');
       btn.disabled = true;
-      btn.textContent = 'Memuat...';
       try {
         const res = await fetch(`${WEBAPP_URL}?mode=performance&_=${Date.now()}`, { redirect: 'follow' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -504,10 +765,12 @@
         if (!data || !data.ok) throw new Error(data?.error || 'Format data tidak valid');
 
         allRows = Array.isArray(data.rows) ? data.rows : [];
-        document.getElementById('bannerText').textContent =
-          data.lastCollectedText || 'Terhubung ke tab VIRAL_VIDEO_PERFORMANCE';
+        const infoText = data.lastCollectedText
+          ? 'Laporan Performa Video Reels Viral • ' + data.lastCollectedText
+          : 'Laporan Performa Video Reels Viral • Terhubung ke VIRAL_VIDEO_PERFORMANCE';
+        document.getElementById('bannerText').textContent = infoText;
 
-        const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
         document.getElementById('cardSyncTime').textContent = nowStr + ' WIB';
 
         populateAccounts(allRows);
@@ -518,7 +781,6 @@
           `<tr><td colspan="9" class="state-box">Gagal mengambil data dari Google Sheets: ${esc(err.message || err)}.<br><small>Pastikan Code_AppsScript_v5.gs terbaru sudah di-deploy pada Web App URL.</small></td></tr>`;
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Refresh Data';
       }
     }
 
