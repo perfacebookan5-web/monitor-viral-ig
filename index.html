@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Monitor Viral IG — Live Reels Performance</title>
+  <title>MONITOR VIRAL INSTAGRAM — Live Reels Performance</title>
   <style>
     :root {
       --ig-grad: linear-gradient(135deg, #833ab4 0%, #e1306c 45%, #f77737 80%, #fcaf45 100%);
@@ -20,7 +20,6 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       color: var(--text);
       line-height: 1.45;
-      /* Shades background khas Instagram lebih pekat (~20%+) tetap ringan murni CSS */
       background-color: #f6effa;
       background-image:
         radial-gradient(circle at 7% 9%, rgba(131, 58, 180, 0.28) 0%, transparent 48%),
@@ -36,7 +35,7 @@
       background: var(--ig-bar);
     }
     .container {
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 0 auto;
       padding: 22px 18px 48px;
     }
@@ -48,7 +47,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding: 4px 2px 14px;
+      padding: 4px 2px 12px;
     }
     .brand {
       display: flex;
@@ -56,8 +55,8 @@
       gap: 14px;
     }
     .ig-logo-box {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 14px;
       background: var(--ig-grad);
       display: flex;
@@ -66,15 +65,28 @@
       flex-shrink: 0;
       box-shadow: 0 6px 18px rgba(225, 48, 108, 0.28);
     }
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+    }
     .brand h1 {
       margin: 0;
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 800;
-      letter-spacing: -0.3px;
+      letter-spacing: 0.2px;
       color: #0f172a;
     }
-    .brand p {
-      margin: 2px 0 0;
+    .designer-credit {
+      font-size: 12.5px;
+      font-style: italic;
+      font-weight: 500;
+      color: #475569;
+      opacity: 0.72;
+    }
+    .brand-sub {
+      margin: 3px 0 0;
       font-size: 13px;
       color: var(--muted);
       font-weight: 500;
@@ -85,43 +97,48 @@
       align-items: center;
       gap: 10px;
     }
+
+    /* Pill LIVE dengan shades merah & dot besar berdenyut */
     .pill-live {
-      background: #ecfdf5;
-      border: 1px solid #bbf7d0;
-      color: #15803d;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 7px 13px;
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.14) 0%, rgba(239, 68, 68, 0.24) 100%);
+      border: 1.5px solid rgba(220, 38, 38, 0.42);
+      color: #b91c1c;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 8px 16px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 9px;
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.14);
     }
     .dot {
-      width: 8px;
-      height: 8px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
-      animation: livePulse 2s ease-in-out infinite;
+      background: #ef4444;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.85);
+      animation: livePulseRed 1.5s ease-in-out infinite;
     }
-    @keyframes livePulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
-      50% { transform: scale(1.18); box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+    @keyframes livePulseRed {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65); }
+      50% { transform: scale(1.24); box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
     }
+
     .btn-refresh {
       background: var(--card);
       color: #0f172a;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 14px;
+      padding: 9px 15px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
       transition: transform 0.12s ease, border-color 0.15s ease;
     }
     .btn-refresh:hover {
@@ -130,9 +147,56 @@
     }
     .btn-refresh:disabled { opacity: 0.6; cursor: wait; transform: none; }
 
+    /* Highlight prioritas untuk waktu pengumpulan data terakhir */
+    .spotlight-banner {
+      margin-top: 4px;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(253, 242, 248, 0.96) 55%, rgba(255, 247, 237, 0.96) 100%);
+      border: 1.5px solid rgba(225, 48, 108, 0.28);
+      border-left: 5px solid #e1306c;
+      border-radius: 14px;
+      padding: 13px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 6px 20px rgba(131, 58, 180, 0.08);
+    }
+    .spotlight-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .spotlight-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--ig-grad);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .spotlight-text {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.1px;
+    }
+    .spotlight-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: #9d174d;
+      background: rgba(225, 48, 108, 0.1);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
     /* KPI Cards */
     .cards {
-      margin-top: 8px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
       gap: 14px;
@@ -398,7 +462,7 @@
 
     .caption-cell {
       min-width: 240px;
-      max-width: 380px;
+      max-width: 360px;
       color: #1e293b;
       font-size: 13px;
       display: -webkit-box;
@@ -431,6 +495,25 @@
       border-color: #e1306c;
       color: #e1306c;
       background: #fff1f5;
+    }
+    .thumb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #faf5ff;
+      color: #7e22ce;
+      border: 1px solid #e9d5ff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .thumb-btn:hover {
+      background: #f3e8ff;
+      border-color: #a855f7;
     }
 
     .state-box {
@@ -468,12 +551,15 @@
           </svg>
         </div>
         <div>
-          <h1>Monitor Viral IG</h1>
-          <p id="bannerText">Laporan Performa Video Reels Viral • Memuat pembaruan terakhir...</p>
+          <div class="title-row">
+            <h1>MONITOR VIRAL INSTAGRAM</h1>
+            <span class="designer-credit">didisain oleh Krisna</span>
+          </div>
+          <p class="brand-sub">Laporan Performa Video Reels Pilihan</p>
         </div>
       </div>
       <div class="topbar-right">
-        <span class="pill-live"><span class="dot"></span> Live Google Sheets</span>
+        <span class="pill-live"><span class="dot"></span> LIVE</span>
         <button id="refreshBtn" class="btn-refresh" type="button">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="23 4 23 10 17 10"></polyline>
@@ -484,6 +570,19 @@
       </div>
     </div>
 
+    <div class="spotlight-banner">
+      <div class="spotlight-left">
+        <div class="spotlight-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+        <div class="spotlight-text" id="bannerText">Memuat waktu pengumpulan data terakhir...</div>
+      </div>
+      <span class="spotlight-tag">Pembaruan Rutin Per 1 Jam</span>
+    </div>
+
     <div class="cards">
       <div class="card">
         <div class="card-label">Total Video</div>
@@ -491,7 +590,7 @@
         <div class="card-sub" id="cardAccounts">-</div>
       </div>
       <div class="card card-featured">
-        <div class="card-label">Top Viral Tertinggi</div>
+        <div class="card-label">Reels Paling Ramai</div>
         <div class="card-val ig-gradient-text" id="cardTopViral">-</div>
         <div class="card-sub" id="cardTopUser">-</div>
       </div>
@@ -503,7 +602,7 @@
       <div class="card">
         <div class="card-label">Sinkronisasi Web</div>
         <div class="card-val" id="cardSyncTime">-</div>
-        <div class="card-sub">Auto-refresh 60 detik</div>
+        <div class="card-sub">Auto-refresh 1 Jam</div>
       </div>
     </div>
 
@@ -539,6 +638,7 @@
               <th>USERNAME</th>
               <th>VIRAL</th>
               <th>VIDEO</th>
+              <th>JUDUL THUMBNAIL</th>
               <th>CAPTION</th>
               <th>USIA_VIDEO</th>
               <th>WAKTU_SCRAPE</th>
@@ -547,7 +647,7 @@
             </tr>
           </thead>
           <tbody id="tableBody">
-            <tr><td colspan="9" class="state-box">Sedang mengambil data dari Google Sheets...</td></tr>
+            <tr><td colspan="10" class="state-box">Sedang mengambil data dari Google Sheets...</td></tr>
           </tbody>
         </table>
       </div>
@@ -596,9 +696,29 @@
       return (d ? Number(d[1]) * 1440 : 0) + (h ? Number(h[1]) * 60 : 0) + (m ? Number(m[1]) : 0);
     }
 
+    // Hilangkan segmen bernilai 0 seperti "0 Hari", "0 Jam", "0 Menit"
+    function cleanDurationText(raw) {
+      const s = String(raw || '').trim();
+      if (!s || s === '-') return '-';
+      const matches = [...s.matchAll(/(\d+)\s*(Hari|Jam|Menit)/gi)];
+      if (matches.length === 0) return s;
+      const parts = [];
+      for (let i = 0; i < matches.length; i++) {
+        const val = Number(matches[i][1]);
+        const unit = matches[i][2];
+        if (val > 0) parts.push(val + ' ' + unit);
+      }
+      return parts.length > 0 ? parts.join(' ') : 'Baru saja';
+    }
+
     function safeIgUrl(url) {
       const u = String(url || '').trim();
       return u.startsWith('https://www.instagram.com/') ? u : '#';
+    }
+
+    function safeThumbUrl(url) {
+      const u = String(url || '').trim();
+      return (u.startsWith('https://') || u.startsWith('http://')) ? u : '';
     }
 
     function populateAccounts(rows) {
@@ -627,10 +747,12 @@
 
       document.getElementById('cardTotal').textContent = rows.length + ' Reels';
       document.getElementById('cardAccounts').textContent = 'Dari ' + accCount + ' akun target';
-      document.getElementById('cardTopViral').textContent = (topViral.VIRAL || '-') + '/jam';
-      document.getElementById('cardTopUser').textContent = '@' + topViral.USERNAME + ' • ' + (topViral.LIKES || '0') + ' likes';
-      document.getElementById('cardNewestAge').textContent = newest.USIA_VIDEO || '-';
-      document.getElementById('cardNewestUser').textContent = '@' + newest.USERNAME + ' • VIRAL ' + (newest.VIRAL || '-');
+      document.getElementById('cardTopViral').textContent = '@' + topViral.USERNAME;
+      document.getElementById('cardTopUser').textContent =
+        `${topViral.LIKES || '0'} likes • ${topViral.KOMENTAR || '0'} komentar`;
+      document.getElementById('cardNewestAge').textContent = cleanDurationText(newest.USIA_VIDEO);
+      document.getElementById('cardNewestUser').textContent =
+        '@' + newest.USERNAME + ' • ' + (newest.LIKES || '0') + ' likes';
     }
 
     function getTierClass(idx) {
@@ -689,12 +811,18 @@
 
       const tbody = document.getElementById('tableBody');
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="9" class="state-box">Tidak ada video yang sesuai dengan filter.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="10" class="state-box">Tidak ada video yang sesuai dengan filter.</td></tr>';
         return;
       }
 
       tbody.innerHTML = filtered.map((r, idx) => {
         const href = safeIgUrl(r.URL_VIDEO);
+        const rawThumb = r.JUDUL_THUMBNAIL !== undefined ? r.JUDUL_THUMBNAIL : r['JUDUL THUMBNAIL'];
+        const thumbHref = safeThumbUrl(rawThumb);
+        const thumbCell = thumbHref
+          ? `<a class="thumb-btn" href="${esc(thumbHref)}" target="_blank" rel="noopener noreferrer">Cover HD ↗</a>`
+          : `<span style="color:#94a3b8;font-size:12px;">${esc(rawThumb || '-')}</span>`;
+
         const tier = getTierClass(idx);
         const topRank = top10Map.get(r.URL_VIDEO) || 0;
         const fireHtml = renderFireIcon(topRank);
@@ -715,9 +843,10 @@
               </div>
             </td>
             <td><a class="link-btn" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Buka Reel ↗</a></td>
+            <td>${thumbCell}</td>
             <td><div class="caption-cell" title="${esc(r.CAPTION)}">${esc(r.CAPTION || '-')}</div></td>
-            <td class="nowrap">${esc(r.USIA_VIDEO || '-')}</td>
-            <td class="nowrap">${esc(r.WAKTU_SCRAPE || '-')}</td>
+            <td class="nowrap">${esc(cleanDurationText(r.USIA_VIDEO))}</td>
+            <td class="nowrap">${esc(cleanDurationText(r.WAKTU_SCRAPE))}</td>
             <td class="num-cell">${esc(r.LIKES || '0')}</td>
             <td class="num-cell">${esc(r.KOMENTAR || '0')}</td>
           </tr>
@@ -735,10 +864,8 @@
         if (!data || !data.ok) throw new Error(data?.error || 'Format data tidak valid');
 
         allRows = Array.isArray(data.rows) ? data.rows : [];
-        const infoText = data.lastCollectedText
-          ? 'Laporan Performa Video Reels Viral • ' + data.lastCollectedText
-          : 'Laporan Performa Video Reels Viral • Terhubung ke VIRAL_VIDEO_PERFORMANCE';
-        document.getElementById('bannerText').textContent = infoText;
+        document.getElementById('bannerText').textContent =
+          data.lastCollectedText || 'Pengumpulan Data Terakhir: Menunggu jadwal berikutnya';
 
         const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
         document.getElementById('cardSyncTime').textContent = nowStr + ' WIB';
@@ -748,7 +875,7 @@
         renderTable();
       } catch (err) {
         document.getElementById('tableBody').innerHTML =
-          `<tr><td colspan="9" class="state-box">Gagal mengambil data dari Google Sheets: ${esc(err.message || err)}.<br><small>Pastikan Code_AppsScript_v5.gs terbaru sudah di-deploy pada Web App URL.</small></td></tr>`;
+          `<tr><td colspan="10" class="state-box">Gagal mengambil data dari Google Sheets: ${esc(err.message || err)}.<br><small>Pastikan Code_AppsScript_v5.gs terbaru sudah di-deploy pada Web App URL.</small></td></tr>`;
       } finally {
         btn.disabled = false;
       }
@@ -760,7 +887,7 @@
     document.getElementById('refreshBtn').addEventListener('click', loadData);
 
     loadData();
-    setInterval(loadData, 60000);
+    setInterval(loadData, 3600000);
   </script>
 </body>
 </html>
