@@ -649,45 +649,15 @@
       return map;
     }
 
-    const FIRE_PALETTES = [
-      { outer: '#E11D48', mid: '#FF6B00', core: '#FFE600', spark: '#FF8A00' }, // #1 Paling menyala
-      { outer: '#EA224E', mid: '#FF7714', core: '#FFEA38', spark: '#FF9830' }, // #2
-      { outer: '#EE3A24', mid: '#FA821E', core: '#FDE047', spark: '#FB923C' }, // #3
-      { outer: '#EA481C', mid: '#F58C24', core: '#FCD34D', spark: '#F59E0B' }, // #4
-      { outer: '#E2531B', mid: '#EB932A', core: '#FBBF24', spark: '#F59E0B' }, // #5
-      { outer: '#D45B22', mid: '#DF9536', core: '#F5C451', spark: '' },        // #6
-      { outer: '#C4612B', mid: '#CE9145', core: '#E8B85E', spark: '' },        // #7
-      { outer: '#B06237', mid: '#BA8855', core: '#D4A96C', spark: '' },        // #8
-      { outer: '#9A5D41', mid: '#A37C5F', core: '#BA9878', spark: '' },        // #9
-      { outer: '#825547', mid: '#8A6D62', core: '#9E8479', spark: '' }         // #10 Bara paling redup (tetap solid vector)
-    ];
-
     function renderFireIcon(topRank) {
       if (!topRank || topRank < 1 || topRank > 10) return '';
-      const pal = FIRE_PALETTES[topRank - 1];
-      const ratio = (10 - topRank) / 9; // 1.0 di #1 -> 0.0 di #10
-
-      // Intensitas gejolak api: #1 bergejolak cepat & besar, #10 makin tenang & kecil
-      const amp = (0.03 + ratio * 0.14).toFixed(3);
-      const sway = (1.2 + ratio * 5.8).toFixed(2) + 'deg';
-      const durOuter = (0.72 + (1 - ratio) * 1.15).toFixed(2) + 's';
-      const durMid = (0.58 + (1 - ratio) * 1.05).toFixed(2) + 's';
-      const durCore = (0.50 + (1 - ratio) * 0.95).toFixed(2) + 's';
-      const durSpark = (0.95 + (1 - ratio) * 0.6).toFixed(2) + 's';
-      const durSpark2 = (1.12 + (1 - ratio) * 0.65).toFixed(2) + 's';
-      const scaleSize = (0.82 + ratio * 0.24).toFixed(2);
-
-      const sparksSvg = pal.spark
-        ? `<circle class="flame-spark-1" cx="10.5" cy="11" r="1.45" fill="${pal.spark}"/>
-           <circle class="flame-spark-2" cx="25.5" cy="10.5" r="1.25" fill="${pal.core}"/>`
-        : '';
-
-      return `<span class="fire-badge" title="Top #${topRank} Viral" style="--amp:${amp};--sway:${sway};--dur-outer:${durOuter};--dur-mid:${durMid};--dur-core:${durCore};--dur-spark:${durSpark};--dur-spark2:${durSpark2};transform:scale(${scaleSize});" aria-label="Top ${topRank} Viral">
+      return `<span class="fire-badge" title="Top #${topRank} Viral" style="opacity:1;--amp:0.16;--sway:6.5deg;--dur-outer:0.75s;--dur-mid:0.60s;--dur-core:0.52s;--dur-spark:0.95s;--dur-spark2:1.15s;" aria-label="Top ${topRank} Viral">
         <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path class="flame-outer" d="M18.6 3.2C18.6 3.2 21.8 8.3 20.6 12.8C22.4 11.4 23.6 9.3 24.1 7.2C27.9 10.6 30.2 15.6 29.8 20.7C29.4 26.8 24.5 31.8 18 31.8C11.4 31.8 6.4 26.7 6.4 20.2C6.4 15.8 8.6 12.1 11.3 9.2C11.1 11.4 11.9 13.1 13.1 14.1C12.8 9.6 15.1 5.7 18.6 3.2Z" fill="${pal.outer}"/>
-          <path class="flame-mid" d="M18.2 10.5C18.2 10.5 20.9 14.3 20.3 17.5C21.6 16.5 22.6 15.1 23.1 13.6C25.3 16.1 26.2 19.3 25.6 22.6C24.8 26.8 21.8 29.8 18 29.8C13.9 29.8 10.5 26.4 10.5 22.1C10.5 18.7 12.4 15.9 14.5 13.8C14.6 15.4 15.3 16.7 16.2 17.4C15.9 14.6 16.8 12.2 18.2 10.5Z" fill="${pal.mid}"/>
-          <path class="flame-core" d="M18.1 17.4C19.8 19.8 22.2 22.1 22.1 25.1C22 27.6 20.2 29.5 18 29.5C15.7 29.5 14 27.6 14 25.2C14 22.3 16.2 19.7 18.1 17.4Z" fill="${pal.core}"/>
-          ${sparksSvg}
+          <path class="flame-outer" d="M18.6 3.2C18.6 3.2 21.8 8.3 20.6 12.8C22.4 11.4 23.6 9.3 24.1 7.2C27.9 10.6 30.2 15.6 29.8 20.7C29.4 26.8 24.5 31.8 18 31.8C11.4 31.8 6.4 26.7 6.4 20.2C6.4 15.8 8.6 12.1 11.3 9.2C11.1 11.4 11.9 13.1 13.1 14.1C12.8 9.6 15.1 5.7 18.6 3.2Z" fill="#E11D48"/>
+          <path class="flame-mid" d="M18.2 10.5C18.2 10.5 20.9 14.3 20.3 17.5C21.6 16.5 22.6 15.1 23.1 13.6C25.3 16.1 26.2 19.3 25.6 22.6C24.8 26.8 21.8 29.8 18 29.8C13.9 29.8 10.5 26.4 10.5 22.1C10.5 18.7 12.4 15.9 14.5 13.8C14.6 15.4 15.3 16.7 16.2 17.4C15.9 14.6 16.8 12.2 18.2 10.5Z" fill="#FF6B00"/>
+          <path class="flame-core" d="M18.1 17.4C19.8 19.8 22.2 22.1 22.1 25.1C22 27.6 20.2 29.5 18 29.5C15.7 29.5 14 27.6 14 25.2C14 22.3 16.2 19.7 18.1 17.4Z" fill="#FFE600"/>
+          <circle class="flame-spark-1" cx="10.5" cy="11" r="1.45" fill="#FF8A00"/>
+          <circle class="flame-spark-2" cx="25.5" cy="10.5" r="1.25" fill="#FFE600"/>
         </svg>
       </span>`;
     }
