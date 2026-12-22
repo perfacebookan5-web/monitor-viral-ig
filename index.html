@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MONITOR VIRAL INSTAGRAM — Live Reels Performance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --ig-grad: linear-gradient(135deg, #833ab4 0%, #e1306c 45%, #f77737 80%, #fcaf45 100%);
@@ -13,11 +16,14 @@
       --text: #0f172a;
       --muted: #64748b;
     }
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      font-family: 'Futura', 'Futura PT', 'Futura-Medium', 'Jost', 'Century Gothic', sans-serif;
+    }
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      font-family: 'Futura', 'Futura PT', 'Futura-Medium', 'Jost', 'Century Gothic', sans-serif;
       color: var(--text);
       line-height: 1.45;
       background-color: #f6effa;
@@ -30,14 +36,14 @@
       background-attachment: fixed;
     }
     .ig-top-strip {
-      height: 4px;
+      height: 5px;
       width: 100%;
       background: var(--ig-bar);
     }
     .container {
-      max-width: 1360px;
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 22px 18px 48px;
+      padding: 24px 20px 48px;
     }
 
     /* Header */
@@ -46,48 +52,52 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 4px 2px 12px;
+      gap: 16px;
+      padding: 6px 2px 18px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
+      flex: 1;
+      min-width: 280px;
     }
     .ig-logo-box {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
       background: var(--ig-grad);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 6px 18px rgba(225, 48, 108, 0.28);
+      box-shadow: 0 8px 22px rgba(225, 48, 108, 0.30);
     }
     .title-row {
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
-      gap: 10px;
+      gap: 14px;
     }
     .brand h1 {
       margin: 0;
-      font-size: 22px;
+      font-size: clamp(26px, 3.2vw, 38px);
       font-weight: 800;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.6px;
+      line-height: 1.1;
       color: #0f172a;
     }
     .designer-credit {
-      font-size: 12.5px;
-      font-style: italic;
-      font-weight: 500;
-      color: #475569;
-      opacity: 0.72;
+      font-size: 16.5px;
+      font-style: normal;
+      font-weight: 600;
+      color: #334155;
+      opacity: 0.85;
+      white-space: nowrap;
     }
     .brand-sub {
-      margin: 3px 0 0;
-      font-size: 13px;
+      margin: 4px 0 0;
+      font-size: 14px;
       color: var(--muted);
       font-weight: 500;
     }
@@ -103,9 +113,9 @@
       background: linear-gradient(135deg, rgba(220, 38, 38, 0.14) 0%, rgba(239, 68, 68, 0.24) 100%);
       border: 1.5px solid rgba(220, 38, 38, 0.42);
       color: #b91c1c;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 800;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.9px;
       padding: 8px 16px;
       border-radius: 999px;
       display: inline-flex;
@@ -114,8 +124,8 @@
       box-shadow: 0 4px 14px rgba(220, 38, 38, 0.14);
     }
     .dot {
-      width: 12px;
-      height: 12px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       background: #ef4444;
       box-shadow: 0 0 10px rgba(239, 68, 68, 0.85);
@@ -132,7 +142,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 9px 15px;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -146,54 +156,6 @@
       transform: translateY(-1px);
     }
     .btn-refresh:disabled { opacity: 0.6; cursor: wait; transform: none; }
-
-    /* Highlight prioritas untuk waktu pengumpulan data terakhir */
-    .spotlight-banner {
-      margin-top: 4px;
-      margin-bottom: 14px;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(253, 242, 248, 0.96) 55%, rgba(255, 247, 237, 0.96) 100%);
-      border: 1.5px solid rgba(225, 48, 108, 0.28);
-      border-left: 5px solid #e1306c;
-      border-radius: 14px;
-      padding: 13px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 6px 20px rgba(131, 58, 180, 0.08);
-    }
-    .spotlight-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-    .spotlight-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--ig-grad);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .spotlight-text {
-      font-size: 16px;
-      font-weight: 800;
-      color: #0f172a;
-      letter-spacing: -0.1px;
-    }
-    .spotlight-tag {
-      font-size: 12px;
-      font-weight: 700;
-      color: #9d174d;
-      background: rgba(225, 48, 108, 0.1);
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
 
     /* KPI Cards */
     .cards {
@@ -220,7 +182,7 @@
       background: var(--ig-bar);
     }
     .card-label {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
@@ -228,10 +190,10 @@
     }
     .card-val {
       margin-top: 6px;
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 800;
       color: #0f172a;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.2px;
     }
     .card-val.ig-gradient-text {
       background: var(--ig-bar);
@@ -241,7 +203,7 @@
     }
     .card-sub {
       margin-top: 4px;
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
@@ -283,7 +245,7 @@
       color: #94a3b8;
       pointer-events: none;
     }
-    input[type="search"], select {
+    input[type="search"], input[type="password"], select {
       border: 1px solid #e2e8f0;
       border-radius: 10px;
       padding: 9px 12px;
@@ -297,7 +259,7 @@
       width: 100%;
       padding-left: 34px;
     }
-    input[type="search"]:focus, select:focus {
+    input[type="search"]:focus, input[type="password"]:focus, select:focus {
       border-color: #e1306c;
       background: #ffffff;
     }
@@ -329,7 +291,7 @@
       color: #f8fafc;
       text-align: left;
       padding: 13px 14px;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.5px;
       white-space: nowrap;
@@ -437,19 +399,19 @@
     .user-name {
       font-weight: 700;
       color: #0f172a;
-      font-size: 13.5px;
+      font-size: 14px;
       white-space: nowrap;
     }
     .fol-sub {
       margin-top: 2px;
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--muted);
       white-space: nowrap;
     }
     .viral-badge {
       display: inline-block;
       font-weight: 800;
-      font-size: 12.5px;
+      font-size: 13px;
       color: #ffffff;
       padding: 5px 12px;
       border-radius: 999px;
@@ -505,7 +467,7 @@
       border: 1px solid #e9d5ff;
       text-decoration: none;
       font-weight: 700;
-      font-size: 12px;
+      font-size: 12.5px;
       padding: 5px 11px;
       border-radius: 999px;
       white-space: nowrap;
@@ -524,7 +486,7 @@
     }
     .footer-note {
       padding: 12px 18px;
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--muted);
       background: rgba(248, 250, 252, 0.85);
       border-top: 1px solid #f1f5f9;
@@ -533,16 +495,90 @@
       justify-content: space-between;
       gap: 8px;
     }
+
+    /* Layar kunci password (aktif otomatis jika WEB_PASSWORD di Apps Script diset) */
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .auth-overlay.open { display: flex; }
+    .auth-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 28px 26px;
+      max-width: 390px;
+      width: 100%;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+      border: 1.5px solid rgba(225, 48, 108, 0.25);
+      text-align: center;
+    }
+    .auth-card h2 {
+      margin: 12px 0 6px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .auth-card p {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .auth-card input[type="password"] {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 14px;
+    }
+    .auth-btn {
+      margin-top: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      background: var(--ig-grad);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .auth-err {
+      margin-top: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #dc2626;
+      min-height: 18px;
+    }
   </style>
 </head>
 <body>
   <div class="ig-top-strip"></div>
 
+  <div id="authOverlay" class="auth-overlay" aria-hidden="true">
+    <form id="authForm" class="auth-card">
+      <div class="ig-logo-box" style="margin:0 auto;" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <h2>Akses Terbatas</h2>
+      <p>Masukkan password untuk melihat laporan MONITOR VIRAL INSTAGRAM.</p>
+      <input id="authInput" type="password" placeholder="Masukkan password..." autocomplete="current-password" required />
+      <button class="auth-btn" type="submit">Buka Laporan</button>
+      <div id="authErr" class="auth-err"></div>
+    </form>
+  </div>
+
   <div class="container">
     <div class="topbar">
       <div class="brand">
         <div class="ig-logo-box" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="18" height="18" rx="5"></rect>
             <line x1="3" y1="9" x2="21" y2="9"></line>
             <line x1="9" y1="3" x2="11" y2="9"></line>
@@ -550,7 +586,7 @@
             <polygon points="10 12.5 15.5 15.5 10 18.5 10 12.5" fill="#ffffff" stroke="none"></polygon>
           </svg>
         </div>
-        <div>
+        <div style="flex:1;">
           <div class="title-row">
             <h1>MONITOR VIRAL INSTAGRAM</h1>
             <span class="designer-credit">didisain oleh Krisna</span>
@@ -570,19 +606,6 @@
       </div>
     </div>
 
-    <div class="spotlight-banner">
-      <div class="spotlight-left">
-        <div class="spotlight-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <polyline points="12 6 12 12 16 14"></polyline>
-          </svg>
-        </div>
-        <div class="spotlight-text" id="bannerText">Memuat waktu pengumpulan data terakhir...</div>
-      </div>
-      <span class="spotlight-tag">Pembaruan Rutin Per 1 Jam</span>
-    </div>
-
     <div class="cards">
       <div class="card">
         <div class="card-label">Total Video</div>
@@ -590,7 +613,7 @@
         <div class="card-sub" id="cardAccounts">-</div>
       </div>
       <div class="card card-featured">
-        <div class="card-label">Reels Paling Ramai</div>
+        <div class="card-label">Reels Paling Ramai Saat Ini</div>
         <div class="card-val ig-gradient-text" id="cardTopViral">-</div>
         <div class="card-sub" id="cardTopUser">-</div>
       </div>
@@ -600,9 +623,9 @@
         <div class="card-sub" id="cardNewestUser">-</div>
       </div>
       <div class="card">
-        <div class="card-label">Sinkronisasi Web</div>
+        <div class="card-label">Pembaruan Data Terakhir</div>
         <div class="card-val" id="cardSyncTime">-</div>
-        <div class="card-sub">Auto-refresh 1 Jam</div>
+        <div class="card-sub">Pembaruan Setiap 1 Jam</div>
       </div>
     </div>
 
@@ -619,7 +642,8 @@
           <option value="ALL">Semua Akun</option>
         </select>
         <select id="sortSelect">
-          <option value="viral">Urutkan: VIRAL Tertinggi</option>
+          <option value="viral">Urutkan: VIRALITAS Tertinggi</option>
+          <option value="views">Urutkan: Views Terbanyak</option>
           <option value="likes">Urutkan: Likes Terbanyak</option>
           <option value="komentar">Urutkan: Komentar Terbanyak</option>
           <option value="newest">Urutkan: Usia Video Termuda</option>
@@ -636,12 +660,12 @@
             <tr>
               <th style="text-align:center;">#</th>
               <th>USERNAME</th>
-              <th>VIRAL</th>
+              <th>VIRALITAS</th>
               <th>VIDEO</th>
-              <th>JUDUL THUMBNAIL</th>
+              <th>JUDUL</th>
               <th>CAPTION</th>
-              <th>USIA_VIDEO</th>
-              <th>WAKTU_SCRAPE</th>
+              <th>USIA VIDEO</th>
+              <th>VIEWS</th>
               <th>LIKES</th>
               <th>KOMENTAR</th>
             </tr>
@@ -660,6 +684,7 @@
 
   <script>
     const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyz-Sulh2cZaJ-Ci6Nx2AxLGUezy36joV74zfj4XxfqOqRPX9roYYplix1m4SJgbd0-mA/exec';
+    const PASS_KEY = 'ig_monitor_web_pass';
 
     let allRows = [];
 
@@ -696,7 +721,6 @@
       return (d ? Number(d[1]) * 1440 : 0) + (h ? Number(h[1]) * 60 : 0) + (m ? Number(m[1]) : 0);
     }
 
-    // Hilangkan segmen bernilai 0 seperti "0 Hari", "0 Jam", "0 Menit"
     function cleanDurationText(raw) {
       const s = String(raw || '').trim();
       if (!s || s === '-') return '-';
@@ -709,6 +733,13 @@
         if (val > 0) parts.push(val + ' ' + unit);
       }
       return parts.length > 0 ? parts.join(' ') : 'Baru saja';
+    }
+
+    function extractLastUpdateClock(bannerText) {
+      const s = String(bannerText || '').trim();
+      const m = s.match(/(\d{1,2}[.:]\d{2}\s*WIB)/i);
+      if (m) return m[1];
+      return new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
     }
 
     function safeIgUrl(url) {
@@ -733,7 +764,7 @@
     function updateCards(rows) {
       if (!rows || rows.length === 0) {
         document.getElementById('cardTotal').textContent = '0 Reels';
-        document.getElementById('cardAccounts').textContent = 'Belum ada data';
+        document.getElementById('cardAccounts').textContent = 'Diambil dari 0 akun';
         document.getElementById('cardTopViral').textContent = '-';
         document.getElementById('cardTopUser').textContent = '-';
         document.getElementById('cardNewestAge').textContent = '-';
@@ -746,7 +777,7 @@
       const newest = [...rows].sort((a, b) => parseAgeMinutes(a.USIA_VIDEO) - parseAgeMinutes(b.USIA_VIDEO))[0];
 
       document.getElementById('cardTotal').textContent = rows.length + ' Reels';
-      document.getElementById('cardAccounts').textContent = 'Dari ' + accCount + ' akun target';
+      document.getElementById('cardAccounts').textContent = 'Diambil dari ' + accCount + ' akun';
       document.getElementById('cardTopViral').textContent = '@' + topViral.USERNAME;
       document.getElementById('cardTopUser').textContent =
         `${topViral.LIKES || '0'} likes • ${topViral.KOMENTAR || '0'} komentar`;
@@ -773,7 +804,7 @@
 
     function renderFireIcon(topRank) {
       if (!topRank || topRank < 1 || topRank > 10) return '';
-      return `<span class="fire-badge" title="Top #${topRank} Viral" style="opacity:1;--amp:0.16;--sway:6.5deg;--dur-outer:0.75s;--dur-mid:0.60s;--dur-core:0.52s;--dur-spark:0.95s;--dur-spark2:1.15s;" aria-label="Top ${topRank} Viral">
+      return `<span class="fire-badge" title="Top #${topRank} Viralitas" style="opacity:1;--amp:0.16;--sway:6.5deg;--dur-outer:0.75s;--dur-mid:0.60s;--dur-core:0.52s;--dur-spark:0.95s;--dur-spark2:1.15s;" aria-label="Top ${topRank} Viralitas">
         <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path class="flame-outer" d="M18.6 3.2C18.6 3.2 21.8 8.3 20.6 12.8C22.4 11.4 23.6 9.3 24.1 7.2C27.9 10.6 30.2 15.6 29.8 20.7C29.4 26.8 24.5 31.8 18 31.8C11.4 31.8 6.4 26.7 6.4 20.2C6.4 15.8 8.6 12.1 11.3 9.2C11.1 11.4 11.9 13.1 13.1 14.1C12.8 9.6 15.1 5.7 18.6 3.2Z" fill="#E11D48"/>
           <path class="flame-mid" d="M18.2 10.5C18.2 10.5 20.9 14.3 20.3 17.5C21.6 16.5 22.6 15.1 23.1 13.6C25.3 16.1 26.2 19.3 25.6 22.6C24.8 26.8 21.8 29.8 18 29.8C13.9 29.8 10.5 26.4 10.5 22.1C10.5 18.7 12.4 15.9 14.5 13.8C14.6 15.4 15.3 16.7 16.2 17.4C15.9 14.6 16.8 12.2 18.2 10.5Z" fill="#FF6B00"/>
@@ -800,6 +831,7 @@
       });
 
       filtered.sort((a, b) => {
+        if (sortBy === 'views') return parseMetric(b.VIEWS) - parseMetric(a.VIEWS);
         if (sortBy === 'likes') return parseMetric(b.LIKES) - parseMetric(a.LIKES);
         if (sortBy === 'komentar') return parseMetric(b.KOMENTAR) - parseMetric(a.KOMENTAR);
         if (sortBy === 'followers') return parseMetric(b.FOLLOWERS) - parseMetric(a.FOLLOWERS);
@@ -820,7 +852,7 @@
         const rawThumb = r.JUDUL_THUMBNAIL !== undefined ? r.JUDUL_THUMBNAIL : r['JUDUL THUMBNAIL'];
         const thumbHref = safeThumbUrl(rawThumb);
         const thumbCell = thumbHref
-          ? `<a class="thumb-btn" href="${esc(thumbHref)}" target="_blank" rel="noopener noreferrer">Cover HD ↗</a>`
+          ? `<a class="thumb-btn" href="${esc(thumbHref)}" target="_blank" rel="noopener noreferrer">Thumbnail ↗</a>`
           : `<span style="color:#94a3b8;font-size:12px;">${esc(rawThumb || '-')}</span>`;
 
         const tier = getTierClass(idx);
@@ -846,7 +878,7 @@
             <td>${thumbCell}</td>
             <td><div class="caption-cell" title="${esc(r.CAPTION)}">${esc(r.CAPTION || '-')}</div></td>
             <td class="nowrap">${esc(cleanDurationText(r.USIA_VIDEO))}</td>
-            <td class="nowrap">${esc(cleanDurationText(r.WAKTU_SCRAPE))}</td>
+            <td class="num-cell">${esc(r.VIEWS || '-')}</td>
             <td class="num-cell">${esc(r.LIKES || '0')}</td>
             <td class="num-cell">${esc(r.KOMENTAR || '0')}</td>
           </tr>
@@ -854,21 +886,46 @@
       }).join('');
     }
 
-    async function loadData() {
+    function showAuthGate(errMsg) {
+      const overlay = document.getElementById('authOverlay');
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.getElementById('authErr').textContent = errMsg || '';
+      document.getElementById('authInput').focus();
+    }
+
+    function hideAuthGate() {
+      const overlay = document.getElementById('authOverlay');
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.getElementById('authErr').textContent = '';
+    }
+
+    async function loadData(explicitPass) {
       const btn = document.getElementById('refreshBtn');
       btn.disabled = true;
+      const savedPass = explicitPass !== undefined ? explicitPass : (sessionStorage.getItem(PASS_KEY) || '');
       try {
-        const res = await fetch(`${WEBAPP_URL}?mode=performance&_=${Date.now()}`, { redirect: 'follow' });
+        const url = `${WEBAPP_URL}?mode=performance` +
+          (savedPass ? `&pass=${encodeURIComponent(savedPass)}` : '') +
+          `&_=${Date.now()}`;
+        const res = await fetch(url, { redirect: 'follow' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
+
+        if (data && data.locked) {
+          sessionStorage.removeItem(PASS_KEY);
+          showAuthGate(savedPass ? (data.error || 'Password salah') : '');
+          return;
+        }
+
         if (!data || !data.ok) throw new Error(data?.error || 'Format data tidak valid');
 
-        allRows = Array.isArray(data.rows) ? data.rows : [];
-        document.getElementById('bannerText').textContent =
-          data.lastCollectedText || 'Pengumpulan Data Terakhir: Menunggu jadwal berikutnya';
+        if (savedPass) sessionStorage.setItem(PASS_KEY, savedPass);
+        hideAuthGate();
 
-        const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-        document.getElementById('cardSyncTime').textContent = nowStr + ' WIB';
+        allRows = Array.isArray(data.rows) ? data.rows : [];
+        document.getElementById('cardSyncTime').textContent = extractLastUpdateClock(data.lastCollectedText);
 
         populateAccounts(allRows);
         updateCards(allRows);
@@ -881,13 +938,18 @@
       }
     }
 
+    document.getElementById('authForm').addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const p = document.getElementById('authInput').value;
+      if (p) loadData(p);
+    });
     document.getElementById('searchInput').addEventListener('input', renderTable);
     document.getElementById('accountFilter').addEventListener('change', renderTable);
     document.getElementById('sortSelect').addEventListener('change', renderTable);
-    document.getElementById('refreshBtn').addEventListener('click', loadData);
+    document.getElementById('refreshBtn').addEventListener('click', () => loadData());
 
     loadData();
-    setInterval(loadData, 3600000);
+    setInterval(() => loadData(), 3600000);
   </script>
 </body>
 </html>
